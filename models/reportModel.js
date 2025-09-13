@@ -18,6 +18,8 @@ const reportSchema = new mongoose.Schema(
       email: String,
     },
     img: String,
+     status: { type: String, enum: ["pending", "completed"], default: "pending" },
+    assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: "Employee" }
   },
   { timestamps: true }
 );

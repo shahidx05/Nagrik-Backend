@@ -1,8 +1,12 @@
 const express = require("express");
-const router = express.Router();
-const { getEmployeeReports } = require("../controllers/departmentController");
+const { register, login, profile ,getEmployeeReports } = require("../controllers/departmentController");
+const authMiddleware = require("../middlewares/authMiddleware");
 
-// Get all reports assigned to an employee
-router.get("/:username", getEmployeeReports);
+const router = express.Router();
+
+router.post("/register", register);
+router.post("/login", login);
+router.get("/profile", authMiddleware, profile );
+router.get("/profile/reports", authMiddleware, getEmployeeReports);
 
 module.exports = router;

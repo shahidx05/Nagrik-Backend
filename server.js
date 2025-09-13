@@ -3,6 +3,7 @@ const bodyParser = require("body-parser");
 const cors = require("cors");
 require("dotenv").config();
 
+
 const connectDB = require("./config/db");
 const reportRoutes = require("./routes/reportRoutes");
 const departmentRoutes = require("./routes/departmentRoutes");
@@ -11,7 +12,7 @@ const app = express();
 
 // Middleware
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
 // Connect MongoDB
 connectDB();
